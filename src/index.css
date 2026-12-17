@@ -1,13 +1,11 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+@import '@fontsource/nunito/latin-600.css';
+@import '@fontsource/nunito/latin-800.css';
+@import '@fontsource/fraunces/latin-600.css';
+@import '@fontsource/fraunces/latin-600-italic.css';
+@import '@fontsource/caveat/latin-600.css';
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
+* {box-sizing:border-box}
+body {margin:0;font:600 18px/1.5 Nunito,sans-serif;background:#ffeaf0}
+button {border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible {outline:3px solid #a54570;outline-offset:4px}
+svg {display:block;width:100%}
