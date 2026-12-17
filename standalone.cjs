@@ -16,4 +16,6 @@ let html = read('index.html')
     return '<style>'+css+'</style>';
   });
 if (!js || !html.includes('data:font/')) throw Error('Run a relative production build first');
-fs.writeFileSync('../For Sophal.html',html.replace('</body>',()=>'<script>'+js+'\n</script></body>'));
+const page = html.replace('</body>',()=>'<script>'+js+'\n</script></body>');
+fs.writeFileSync('index.html', page);
+fs.writeFileSync('../For Sophal.html', page);
