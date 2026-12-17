@@ -1,3 +1,4 @@
+import { useId } from 'react';
 const ink = '#703e40';
 export function Bow(){
   return <svg viewBox="0 0 100 70" aria-hidden="true" fill="#ff90ac" stroke={ink} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
@@ -31,8 +32,16 @@ function Lily(){
   </g>
 }
 export function Kitty({mood='mail', goodnight=false}){
+  const id=useId().replace(/:/g,'');
+  const shade=name=>'url(#'+name+id+')';
   const sleep = mood==='sleep', mail=mood==='mail'
   return <svg className="kitty" viewBox="0 0 480 338" fill="#fffaf3" stroke={ink} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <defs>
+      {[['white','#ffffff','#fffaf8','#edcfc9'],['red','#ff7998','#f92f60','#bf1544'],['paper','#fff2f2','#ffccdc','#ec8cae'],['seal','#ffa9bd','#fd5485','#ce335b']].map(([name,a,b,c])=>
+        <radialGradient key={name} id={name+id} cx=".39" cy=".31" r=".72">
+          <stop stopColor={a}/><stop offset=".66" stopColor={b}/><stop offset="1" stopColor={c}/>
+        </radialGradient>)}
+    </defs>
     <ellipse cx="240" cy="314" rx="150" ry="14" fill="#e588a3" opacity=".23" stroke="none"/>
     <g fill="#ffda87" strokeWidth="2.8">
       <path transform="translate(63 163) rotate(9)" d={sparkle}/>
@@ -45,14 +54,14 @@ export function Kitty({mood='mail', goodnight=false}){
     <Heart x={55} y={218} r={-15} s={.42} color="#ffacc3"/>
     <g fill="#e78b9c" stroke="none"><circle cx="110" cy="139" r="4"/><circle cx="360" cy="39" r="4"/><circle cx="435" cy="202" r="4"/><circle cx="68" cy="115" r="3"/></g>
     <path d="M152 197Q95 310 183 314H299Q386 307 328 191Z"/>
-    <g fill="white" stroke="#2d2022" strokeWidth="6">
+    <g fill={shade("white")} stroke="#38232a" strokeWidth="6">
       <path d="M119 98Q111 61 124 29Q131 10 198 46Q240 37 282 46Q349 10 356 29Q369 61 361 98C403 189 327 219 240 219S77 189 119 98Z"/>
       {[1,-1].map(side=><g key={side} transform={'translate(240 0) scale('+side+' 1)'}>
         <ellipse cx="69" cy="134" rx="9" ry="12.5" stroke="none" fill="#23191b"/>
         <path d="M116 126l34-5m-33 27 28 5m-39 16 32 16"/>
       </g>)}
       <ellipse cx="240" cy="150" rx="12" ry="8.5" strokeWidth="4.5" fill="#ffda33"/>
-      <g transform="translate(308 63) rotate(21)" fill="#f62b56">
+      <g transform="translate(308 63) rotate(21)" fill={shade("red")}>
         <path d="M0-10Q-54-62-57-8Q-62 48-18 23L0 11Q55 59 56 10Q61-46 20-25Z"/>
         <path d="M-15-6C-38-17-40 18-15 8M15-6C38-17 40 18 15 8" fill="none" strokeWidth="4"/>
         <circle r="19"/>
@@ -60,15 +69,18 @@ export function Kitty({mood='mail', goodnight=false}){
     </g>
     {goodnight && <g className="landing"><Heart x={233} y={86} s={.86} r={-10}/></g>}
     {mail && <g transform="rotate(3 240 250)">
+      <rect x="115" y="194" width="250" height="125" rx="13" fill="#d55779"/>
       <rect x="115" y="188" width="250" height="125" rx="13" fill="#ffb5c7"/>
       <path d="M119 306l106-78q15-9 30 0l106 78" strokeWidth="3.5" fill="#ffd4de"/>
       <g className="flap">
-        <path d="M117 198q0-10 13-10h220q12 0 13 10l-110 70q-13 8-26 0Z" fill="#ffe4ea" strokeWidth="4"/>
+        <path d="M117 198q0-10 13-10h220q12 0 13 10l-110 70q-13 8-26 0Z" fill={shade("paper")} strokeWidth="4"/>
         <path d="M130 197l110 70 110-70" fill="none" stroke="#ee91a7" strokeWidth="2.6" strokeDasharray="6 7"/>
-        <Heart x={240} y={254} s={1.32} color="#fb6289"/>
+        <Heart x={240} y={259} s={1.32} color="#ce405a"/>
+        <Heart x={240} y={254} s={1.32} color={shade("seal")}/>
       </g>
+      <g className="mailInsert" opacity="0"><rect x="144" y="137" width="192" height="78" rx="7" fill="#fff7e7"/><Heart x={240} y={173} s={.98}/></g>
     </g>}
-    {sleep && <><path d="M108 221Q238 190 372 221L395 308Q240 326 85 308Z" fill="#dcbbe9"/><path d="M125 240q115-20 230 0" stroke="white" strokeDasharray="9 10"/><text x="350" y="76" stroke="none" fill={ink} fontSize="36">z Z</text></>}
+    {sleep && <><path className="blanket" d="M108 221Q238 190 372 221L395 308Q240 326 85 308Z" fill="#dcbbe9"/><path d="M125 240q115-20 230 0" stroke="white" strokeDasharray="9 10"/><text x="350" y="76" stroke="none" fill={ink} fontSize="36">z Z</text></>}
     {mood==='hug' && <Heart x={240} y={239} s={3.5}/>}
     {mood==='kiss' && <g className="gift"><Heart x={235} y={52} s={1.12}/><Heart x={240} y={251} s={1.6}/></g>}
     {mood==='flowers' && <g className="gift">
@@ -80,7 +92,7 @@ export function Kitty({mood='mail', goodnight=false}){
       <g transform="translate(211 254)"><svg width="58" height="41"><Bow/></svg></g>
     </g>}
     {[161,319].map((x,i)=><g key={x} transform={`translate(${x} ${204}) rotate(${i?9:-9})`}>
-       <rect x="-24" y="-18" width="48" height="42" rx="21" fill="white" stroke="#2d2022"/>
+       <rect x="-24" y="-18" width="48" height="42" rx="21" fill={shade("white")} stroke="#38232a"/>
     </g>)}
   </svg>
 }
@@ -107,3 +119,7 @@ export function Jar(){
     <path d="M39 90v47" stroke="white" strokeLinecap="round" strokeWidth="6"/>
   </svg>
 }
+
+
+
+

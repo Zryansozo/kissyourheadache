@@ -16,6 +16,17 @@ let html = read('index.html')
     return '<style>'+css+'</style>';
   });
 if (!js || !html.includes('data:font/')) throw Error('Run a relative production build first');
+const audio = fs.readFileSync(path.resolve('build','sophal.mp3'));
+if (!js.includes('./sophal.mp3')) throw Error('Music source missing from bundle');
+js = js.replace('./sophal.mp3', 'data:audio/mpeg;base64,'+audio.toString('base64'));
 const page = html.replace('</body>',()=>'<script>'+js+'\n</script></body>');
-fs.writeFileSync('index.html', page);
-fs.writeFileSync('../For Sophal.html', page);
+if (process.argv.includes('--preview')) {
+  fs.writeFileSync('../Sophal Preview.html', page);
+} else {
+  fs.writeFileSync('index.html', page);
+  fs.writeFileSync('../For Sophal.html', page);
+}
+
+
+
+
